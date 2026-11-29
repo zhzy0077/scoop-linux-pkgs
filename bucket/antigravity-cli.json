@@ -13,7 +13,9 @@
             "hash": "aa316ff45b0d40b49ed83d29e3865857fca0c125f350fbb9d3c1cb9a640b49c4"
         }
     },
-    "bin": "antigravity",
+    "bin": [
+        ["antigravity", "agy"]
+    ],
     "checkver": {
         "github": "https://github.com/google-antigravity/antigravity-cli",
         "regex": "^(?=(?<tag>.*)$)(\\d+(?:\\.\\d+)*)$"
