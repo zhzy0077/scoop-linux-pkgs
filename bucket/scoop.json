@@ -1,16 +1,16 @@
 {
-    "version": "0.0.5",
+    "version": "0.0.6",
     "description": "User-scoped Linux package manager",
     "homepage": "https://github.com/zhzy0077/scoop-linux",
     "license": "Unknown",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/zhzy0077/scoop-linux/releases/download/0.0.5/scoop-x86_64-unknown-linux-gnu#/scoop",
-            "hash": "beb762697725e4ae82369eee67e7dac20aa062f9ead92c1912302ea62c091e7e"
+            "url": "https://github.com/zhzy0077/scoop-linux/releases/download/0.0.6/scoop-x86_64-unknown-linux-gnu#/scoop",
+            "hash": "c8d086fc2b4c9904a4f7150402f36402b9ffa2c7fddc85b01aac4c8179aec580"
         },
         "arm64": {
-            "url": "https://github.com/zhzy0077/scoop-linux/releases/download/0.0.5/scoop-aarch64-unknown-linux-gnu#/scoop",
-            "hash": "e1bbc0410bce3112bf686d6495a7f19fb05176c7f70940c4da305198f186fa95"
+            "url": "https://github.com/zhzy0077/scoop-linux/releases/download/0.0.6/scoop-aarch64-unknown-linux-gnu#/scoop",
+            "hash": "f2ee47ada41fde49afc63b85990dc0e871f71ac5f1da8a2fe01c605897047ac1"
         }
     },
     "bin": "scoop",

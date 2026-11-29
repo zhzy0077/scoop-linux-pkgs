@@ -5,12 +5,12 @@
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/openai/codex/releases/download/rust-v0.172.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
-            "hash": "63e3b00065ed7f62166d0522e17f663cb866a31d80d03e63365482ed34a1d991"
+            "url": "https://github.com/openai/codex/releases/download/rust-v0.172.0/codex-package-x86_64-unknown-linux-musl.tar.zst",
+            "hash": "40e15ab97830b71a642a4b7328ca4c301bf0b5e0faafe68aaa6e1a94b04ff15f"
         },
         "arm64": {
-            "url": "https://github.com/openai/codex/releases/download/rust-v0.172.0/codex-package-aarch64-unknown-linux-musl.tar.gz",
-            "hash": "faf17b8071927f33346a805dc8cb45de4e08c0d75cf0e5e68cecddca28b8861e"
+            "url": "https://github.com/openai/codex/releases/download/rust-v0.172.0/codex-package-aarch64-unknown-linux-musl.tar.zst",
+            "hash": "eb625b6136908e9e5f70de33ef416698cefb7043f49fd5ae154c5ba5943d34ea"
         }
     },
     "bin": "bin/codex",
@@ -21,14 +21,11 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/openai/codex/releases/download/$matchTag/codex-package-x86_64-unknown-linux-musl.tar.gz"
+                "url": "https://github.com/openai/codex/releases/download/$matchTag/codex-package-x86_64-unknown-linux-musl.tar.zst"
             },
             "arm64": {
-                "url": "https://github.com/openai/codex/releases/download/$matchTag/codex-package-aarch64-unknown-linux-musl.tar.gz"
+                "url": "https://github.com/openai/codex/releases/download/$matchTag/codex-package-aarch64-unknown-linux-musl.tar.zst"
             }
-        },
-        "hash": {
-            "url": "$baseurl/codex-package_SHA256SUMS"
         }
     }
 }

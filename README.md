@@ -14,6 +14,8 @@ scoop install main/ripgrep main/jq
 
 An explicit Git repository argument, `SCOOP_MAIN_BUCKET` or config `main_bucket_url` can select another source. `bucket add main` records the selected repository as its origin; `main_bucket_url` configures the default source for adding that bucket. Scoop itself is a regular package: `scoop update scoop`, `scoop hold scoop`, and `scoop reset scoop@<version>` use the same lifecycle as other packages.
 
+Paseo and Codex use `.tar.zst` archives. Update to Scoop 0.0.6 or newer before installing them.
+
 ## Automatic package updates
 
 The **Excavator** workflow checks stable GitHub releases every four hours (`20 */4 * * *`). It reads each manifest's `checkver` and `autoupdate` fields, verifies all declared architecture assets and SHA-256 values without executing package binaries, and commits each successful update to `main`. Versions equal to or older than the manifest are skipped. A missing asset or configured checksum-source failure retains that package's existing manifest; other successful packages can publish, and the run reports the failures.
