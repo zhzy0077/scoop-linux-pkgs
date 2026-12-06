@@ -1,16 +1,16 @@
 {
-    "version": "0.19.1",
+    "version": "0.19.2",
     "description": "Paseo CLI and daemon for managing AI coding agents",
     "homepage": "https://github.com/getpaseo/paseo",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/zhzy0077/paseo-pkgs/releases/download/v0.19.1/Paseo-0.19.1-linux-x86_64.tar.zst",
-            "hash": "9f91ed598d0fd4fd477766813a1b37d3ac92c59f9eb524d6610a8e88952df256"
+            "url": "https://github.com/zhzy0077/paseo-pkgs/releases/download/v0.19.2/Paseo-0.19.2-linux-x86_64.tar.zst",
+            "hash": "bf2f54783a9c807fe64a3e1b6b2010f6d22de774ef2a9981350ec00b59bf99c9"
         },
         "arm64": {
-            "url": "https://github.com/zhzy0077/paseo-pkgs/releases/download/v0.19.1/Paseo-0.19.1-linux-aarch64.tar.zst",
-            "hash": "f86e7294a8bc618ebce9f203352812951fdaf15d4f9f098eca6d29da02f04676"
+            "url": "https://github.com/zhzy0077/paseo-pkgs/releases/download/v0.19.2/Paseo-0.19.2-linux-aarch64.tar.zst",
+            "hash": "31a58adc1fb9e2979d23ce328ea99a86a5dd8befda3d5ec534417d5d6ea6b2f7"
         }
     },
     "bin": "paseo",
