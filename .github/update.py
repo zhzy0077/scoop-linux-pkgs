@@ -145,6 +145,55 @@ def repository(checkver, homepage):
     return "/".join(parts), regex, policy
 
 
+def json_path(document, path):
+    require(isinstance(path, str) and path and all(path.split(".")),
+            f"invalid JSON path: {path!r}")
+    current = document
+    for part in path.split("."):
+        require(isinstance(current, dict) and part in current,
+                f"JSON path not found: {path}")
+        current = current[part]
+    return current
+
+
+def version_substitutions(version):
+    require(isinstance(version, str) and VERSION.fullmatch(version),
+            f"unsupported extracted version: {version!r}")
+    return {"version": version, "match1": version, "matchTag": version}
+
+
+def github_checkver(checkver):
+    return checkver == "github" or (isinstance(checkver, dict) and "github" in checkver)
+
+
+def generic_version(checkver, client):
+    """Extract a version from a plain-text or JSON HTTPS endpoint.
+
+    Forms: {"url": ...} (whole stripped body, or "json" dotted path into a
+    JSON document) with an optional "regex"/"re" capture applied to the
+    extracted string. The URL must be a literal; templates belong in
+    autoupdate, where $version and captures are substituted.
+    """
+    require(isinstance(checkver, dict) and set(checkver) <= {"url", "json", "regex", "re"},
+            "generic checkver supports url with optional json/regex/re only")
+    url = checkver.get("url")
+    require(isinstance(url, str) and "$" not in url, "generic checkver requires a literal url")
+    https(url)
+    text = client.text(url)
+    if "json" in checkver:
+        leaf = json_path(json.loads(text), checkver["json"])
+        require(isinstance(leaf, str), "checkver JSON leaf must be a string")
+        text = leaf
+    else:
+        text = text.strip()
+    pattern = checkver.get("regex", checkver.get("re"))
+    if pattern is not None:
+        require(isinstance(pattern, str), "invalid generic checkver regex")
+        return capture_version(text.strip(), pattern)
+    stripped = text.strip()
+    return stripped, version_substitutions(stripped)
+
+
 def capture_version(tag, pattern):
     # Scoop uses .NET named groups and numbers unnamed groups before named ones.
     pattern = re.sub(r"\(\?<([A-Za-z][A-Za-z0-9_]*)>", r"(?P<\1>", pattern)
@@ -165,6 +214,29 @@ def capture_version(tag, pattern):
     return version, substitutions
 
 
+def compare_segment(left, right):
+    # Numeric runs compare numerically (R10562 < R10600) and a numeric run
+    # sorts before an alphabetic one at the same position.
+    if left == right:
+        return 0
+    if left.isdigit() != right.isdigit():
+        return -1 if left.isdigit() else 1
+    if left.isdigit():
+        return (int(left) > int(right)) - (int(left) < int(right))
+    lparts, rparts = re.findall(r"\d+|\D+", left), re.findall(r"\d+|\D+", right)
+    for lpart, rpart in zip(lparts, rparts):
+        if lpart == rpart:
+            continue
+        if lpart.isdigit() and rpart.isdigit():
+            if int(lpart) != int(rpart):
+                return (int(lpart) > int(rpart)) - (int(lpart) < int(rpart))
+            continue
+        if lpart.isdigit() != rpart.isdigit():
+            return -1 if lpart.isdigit() else 1
+        return (lpart > rpart) - (lpart < rpart)
+    return (len(lparts) > len(rparts)) - (len(lparts) < len(rparts))
+
+
 def compare_versions(left, right):
     a, b = VERSION.fullmatch(left), VERSION.fullmatch(right)
     require(a is not None and b is not None, "versions must use numeric dotted/SemVer form")
@@ -179,13 +251,9 @@ def compare_versions(left, right):
     for lpart, rpart in zip(x, y):
         if lpart == rpart:
             continue
-        if lpart.isdigit() and rpart.isdigit():
-            if int(lpart) == int(rpart):
-                continue
-            return (int(lpart) > int(rpart)) - (int(lpart) < int(rpart))
-        if lpart.isdigit() != rpart.isdigit():
-            return -1 if lpart.isdigit() else 1
-        return (lpart > rpart) - (lpart < rpart)
+        compared = compare_segment(lpart, rpart)
+        if compared:
+            return compared
     return (len(x) > len(y)) - (len(x) < len(y))
 
 
@@ -307,15 +375,41 @@ def exact_asset(url, release, repo):
     return asset, urllib.parse.urlunsplit(actual._replace(fragment=parsed.fragment))
 
 
+def generic_asset(url):
+    # Mirror exact_asset's filename rules without a GitHub release to match
+    # against: an optional #/filename fragment names the artifact, else the
+    # final URL path segment does. Query-only download endpoints (whose path
+    # ends in "/") therefore require the fragment form.
+    parsed = https(url)
+    name = urllib.parse.unquote(parsed.path.rsplit("/", 1)[-1])
+    if parsed.fragment:
+        require(parsed.fragment.startswith("/") and parsed.fragment.count("/") == 1,
+                "unsupported artifact filename fragment")
+        relative(parsed.fragment[1:], "artifact filename")
+        if not name:
+            name = parsed.fragment[1:]
+    require(name and name not in (".", "..") and not any(c in name for c in "/\\\x00\r\n"),
+            f"invalid artifact name in URL: {url}")
+    return {"name": name}
+
+
 def publisher_hash(config, substitutions, client):
-    require(isinstance(config, dict) and set(config) <= {"url", "regex", "find", "mode"},
-            "hash source supports url and optional regex/find/mode")
+    require(isinstance(config, dict) and set(config) <= {"url", "regex", "find", "mode", "json"},
+            "hash source supports url and optional regex/find/mode/json")
     require(config.get("mode", "extract") == "extract", "only text hash extraction is supported")
     source = render(config["url"], substitutions, url=True)
     try:
         text = client.text(source)
     except Exception as error:
         raise ValueError(f"configured checksum source failed for {source}: {error}") from error
+    if "json" in config:
+        require("regex" not in config and "find" not in config,
+                "hash source cannot combine json with regex/find")
+        leaf = json_path(json.loads(text), config["json"])
+        require(isinstance(leaf, str), "hash JSON leaf must be a string")
+        digest = leaf.removeprefix("sha256:").lower()
+        require(SHA256.fullmatch(digest), f"invalid SHA-256 in JSON hash source: {source}")
+        return {digest}, source
     pattern = config.get("regex", config.get("find"))
     if pattern is not None:
         pattern = render(pattern, substitutions, regex=True)
@@ -361,22 +455,31 @@ def stable_release(client, repository, pattern):
 
 def build_update(document, client):
     validate_manifest(document)
-    repo, pattern, policy = repository(document["checkver"], document["homepage"])
-    if policy == "release_max":
-        release = stable_release(client, repo, pattern)
+    require("checkver" in document and "autoupdate" in document,
+            "checkver and autoupdate required")
+    github = github_checkver(document["checkver"])
+    release = repo = None
+    if github:
+        repo, pattern, policy = repository(document["checkver"], document["homepage"])
+        if policy == "release_max":
+            release = stable_release(client, repo, pattern)
+        else:
+            release = client.release(repo)
+        require(isinstance(release, dict) and isinstance(release.get("draft"), bool)
+                and isinstance(release.get("prerelease"), bool), "malformed GitHub release")
+        if release["draft"] or release["prerelease"]:
+            return None, "draft/prerelease skipped", []
+        tag = release.get("tag_name")
+        require(isinstance(tag, str) and tag and len(tag) < 256
+                and not any(ord(c) < 32 for c in tag), "invalid GitHub tag")
+        version, substitutions = capture_version(tag, pattern)
     else:
-        release = client.release(repo)
-    require(isinstance(release, dict) and isinstance(release.get("draft"), bool)
-            and isinstance(release.get("prerelease"), bool), "malformed GitHub release")
-    if release["draft"] or release["prerelease"]:
-        return None, "draft/prerelease skipped", []
-    tag = release.get("tag_name")
-    require(isinstance(tag, str) and tag and len(tag) < 256
-            and not any(ord(c) < 32 for c in tag), "invalid GitHub tag")
-    version, substitutions = capture_version(tag, pattern)
+        version, substitutions = generic_version(document["checkver"], client)
+        tag = version
     if compare_versions(version, document["version"]) <= 0:
         return None, f"{version} is not newer than {document['version']}", []
-    require(isinstance(release.get("assets"), list), "release assets missing")
+    if github:
+        require(isinstance(release.get("assets"), list), "release assets missing")
     auto = document["autoupdate"]
     require(isinstance(auto, dict) and set(auto) <= FIELDS | {"architecture"},
             "unsupported autoupdate fields")
@@ -403,7 +506,10 @@ def build_update(document, client):
             configs = hash_config
         else:
             configs = [hash_config] * len(urls)
-        assets = [exact_asset(url, release, repo) for url in urls]
+        if github:
+            assets = [exact_asset(url, release, repo) for url in urls]
+        else:
+            assets = [(generic_asset(url), url) for url in urls]
         plans.append((arch, specific, isinstance(template, list), assets, configs))
     # Every declared asset is resolved before network hashing or any manifest write.
     for field in ("extract_dir", "extract_to"):
@@ -427,6 +533,7 @@ def build_update(document, client):
                         and SHA256.fullmatch(digest[7:]), "malformed GitHub asset SHA-256")
                 expected, method = {digest[7:].lower()}, "GitHub asset digest"
             else:
+                require(github, "generic packages require a configured checksum source")
                 method = "downloaded HTTPS asset"
             actual = client.digest(remote)
             require(SHA256.fullmatch(actual), f"invalid computed SHA-256: {remote}")
