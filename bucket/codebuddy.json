@@ -1,17 +1,34 @@
 {
-    "version": "2.187.0",
+    "version": "2.190.0",
     "description": "CodeBuddy Code: Tencent's AI coding assistant for the terminal",
     "homepage": "https://www.codebuddy.cn/docs/cli/installation",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://acc-1258344699.cos.accelerate.myqcloud.com/@tencent-ai/codebuddy-code/releases/download/2.187.0/codebuddy-code_Linux_x86_64.tar.gz",
-            "hash": "7d45790e1e7a4031891364656a35bb0399febf8fd451526cf733fb2c99e94e9e"
+            "url": "https://acc-1258344699.cos.accelerate.myqcloud.com/@tencent-ai/codebuddy-code/releases/download/2.190.0/codebuddy-code_Linux_x86_64.tar.gz",
+            "hash": "c5b8535e05759648803d86edc9f61664dbf97b04e67f470502a377ab765c3a45"
         },
         "arm64": {
-            "url": "https://acc-1258344699.cos.accelerate.myqcloud.com/@tencent-ai/codebuddy-code/releases/download/2.187.0/codebuddy-code_Linux_arm64.tar.gz",
-            "hash": "5817ada4092b496626076ac70b2d824fa2c1bdb1d48f32baa1d81aad29a85b4f"
+            "url": "https://acc-1258344699.cos.accelerate.myqcloud.com/@tencent-ai/codebuddy-code/releases/download/2.190.0/codebuddy-code_Linux_arm64.tar.gz",
+            "hash": "6d2a43b16ab38c8f778f79e65df7ba970297841b84c5367c0b8e29b5300837ca"
         }
     },
-    "bin": "codebuddy"
+    "bin": "codebuddy",
+    "checkver": {
+        "url": "https://acc-1258344699.cos.accelerate.myqcloud.com/@tencent-ai/codebuddy-code/releases/latest",
+        "regex": "^(\\d+(?:\\.\\d+)*)$"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://acc-1258344699.cos.accelerate.myqcloud.com/@tencent-ai/codebuddy-code/releases/download/$version/codebuddy-code_Linux_x86_64.tar.gz"
+            },
+            "arm64": {
+                "url": "https://acc-1258344699.cos.accelerate.myqcloud.com/@tencent-ai/codebuddy-code/releases/download/$version/codebuddy-code_Linux_arm64.tar.gz"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt"
+        }
+    }
 }
