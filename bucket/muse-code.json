@@ -1,0 +1,17 @@
+{
+    "version": "1.4.28-R10562.1",
+    "description": "Muse Code: Meta's multi-agent coding tool for the terminal",
+    "homepage": "https://dev.meta.ai",
+    "license": "Proprietary",
+    "architecture": {
+        "64bit": {
+            "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.4.28-R10562.1&file=muse-x86-linux#/muse",
+            "hash": "987080744b3928c3dd9b6ad1165632991b089c044609af7daec1efcd303d4202"
+        },
+        "arm64": {
+            "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.4.28-R10562.1&file=muse-aarch64-linux#/muse",
+            "hash": "393b3b966506ea0d6576ac3e7dc0327873d1c1fb2845561033061a631b708246"
+        }
+    },
+    "bin": "muse"
+}
