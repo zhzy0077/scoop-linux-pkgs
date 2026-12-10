@@ -1,16 +1,16 @@
 {
-    "version": "2.5.0",
+    "version": "2.5.1",
     "description": "The open source coding agent for the terminal",
     "homepage": "https://github.com/anomalyco/opencode",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/anomalyco/opencode/releases/download/v2.5.0/opencode-linux-x64.tar.gz",
-            "hash": "2f98ccdfaeb230b02cefc2088cf550bd35bc4e25118d1e4def4da953acd3e128"
+            "url": "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-linux-x64.tar.gz",
+            "hash": "44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def"
         },
         "arm64": {
-            "url": "https://github.com/anomalyco/opencode/releases/download/v2.5.0/opencode-linux-arm64.tar.gz",
-            "hash": "23ca0076a63c187405eb16a659cb4de319200b16d022915baa84fda5f759836c"
+            "url": "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-linux-arm64.tar.gz",
+            "hash": "6afc1b953127381518082622e338aec53d4f11f4840d99c3123e3b8845f23372"
         }
     },
     "bin": "opencode",
