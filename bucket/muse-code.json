@@ -13,5 +13,27 @@
             "hash": "393b3b966506ea0d6576ac3e7dc0327873d1c1fb2845561033061a631b708246"
         }
     },
-    "bin": "muse"
+    "bin": "muse",
+    "checkver": {
+        "url": "https://api.meta.ai/muse-code/channels/muse-stable",
+        "json": "version"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=$version&file=muse-x86-linux#/muse",
+                "hash": {
+                    "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=$version&file=manifest.json",
+                    "json": "artifacts.x86_linux.checksum"
+                }
+            },
+            "arm64": {
+                "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=$version&file=muse-aarch64-linux#/muse",
+                "hash": {
+                    "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=$version&file=manifest.json",
+                    "json": "artifacts.aarch64_linux.checksum"
+                }
+            }
+        }
+    }
 }
