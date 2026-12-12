@@ -1,16 +1,16 @@
 {
-    "version": "1.0.124",
+    "version": "1.0.125",
     "description": "GitHub Copilot CLI: AI-powered coding assistance in your terminal",
     "homepage": "https://github.com/github/copilot-cli",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/github/copilot-cli/releases/download/v1.0.124/copilot-linux-x64.tar.gz",
-            "hash": "144d5c25764c14ee4b43ce821da5078952e126be15bcdc5ccb67d13f04a2e080"
+            "url": "https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-linux-x64.tar.gz",
+            "hash": "46e3bfbc9d783da4c7013a49cd99528a3f02aa5496ba4e7bfce6397d3f2740e5"
         },
         "arm64": {
-            "url": "https://github.com/github/copilot-cli/releases/download/v1.0.124/copilot-linux-arm64.tar.gz",
-            "hash": "907e281424fec5e6cf892a814aef4389a997cf329a36252aed2e7accc4ff0c4a"
+            "url": "https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-linux-arm64.tar.gz",
+            "hash": "8d5dd92fcebe4c68a49683710bd212fc156a791efdf2087cb07c901bc2385781"
         }
     },
     "bin": "copilot",
