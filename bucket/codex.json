@@ -1,16 +1,16 @@
 {
-    "version": "0.177.3",
+    "version": "0.177.4",
     "description": "Codex CLI: OpenAI's coding agent for the terminal",
     "homepage": "https://github.com/openai/codex",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-unknown-linux-musl.tar.zst",
-            "hash": "574e1162676303e8df246a8a7a781788a2bbfe878d832333478a52af7c775fda"
+            "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-unknown-linux-musl.tar.zst",
+            "hash": "dae7ca47f9cd2835c4e6d7c8f84d8f9dcf3633b4e2f55f77297c40d7708cd65b"
         },
         "arm64": {
-            "url": "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-aarch64-unknown-linux-musl.tar.zst",
-            "hash": "5fda5aafa3b0f43462508a58bd711dc4c0847d7918d898ef2f976fce2022715a"
+            "url": "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-aarch64-unknown-linux-musl.tar.zst",
+            "hash": "e93a213f91e5de66fe771f543323ae99a17f394e26f0086e9d5332bca4c9510f"
         }
     },
     "bin": "bin/codex",
