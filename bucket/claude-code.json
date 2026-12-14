@@ -1,16 +1,16 @@
 {
-    "version": "2.1.346",
+    "version": "2.1.347",
     "description": "Claude Code: Anthropic's agentic coding tool for the terminal",
     "homepage": "https://github.com/anthropics/claude-code",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/anthropics/claude-code/releases/download/v2.1.346/claude-linux-x64.tar.gz",
-            "hash": "60f9a09285b5e4cc8dad9c9851a59ddd9d51012f6cb5b6fa0e2584fc29f1ad6e"
+            "url": "https://github.com/anthropics/claude-code/releases/download/v2.1.347/claude-linux-x64.tar.gz",
+            "hash": "d80db2dba58bf15b0860b4f003581a3ad7e102e64932140b26be7711c91fd462"
         },
         "arm64": {
-            "url": "https://github.com/anthropics/claude-code/releases/download/v2.1.346/claude-linux-arm64.tar.gz",
-            "hash": "e586b14e6a44af84be0b100b4409324c37e8e4064c94e9c00757725e0c850373"
+            "url": "https://github.com/anthropics/claude-code/releases/download/v2.1.347/claude-linux-arm64.tar.gz",
+            "hash": "0a0f45935fb7b0795153ddf80af9793e950217634bd7ac59d4309967e49cd75b"
         }
     },
     "bin": "claude",
