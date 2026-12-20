@@ -1,16 +1,16 @@
 {
-    "version": "1.59.0",
+    "version": "1.60.0",
     "description": "Command runner for project-specific recipes",
     "homepage": "https://github.com/casey/just",
     "license": "CC0-1.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz",
-            "hash": "409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e"
+            "url": "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-unknown-linux-musl.tar.gz",
+            "hash": "c8f0c3c43a4ad4061857a491dce23427f2828f24cff2ebb6dd8d8024ba79a131"
         },
         "arm64": {
-            "url": "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-aarch64-unknown-linux-musl.tar.gz",
-            "hash": "23871b1702bfd550fb5f901778fd4290ecf2ee034a45a889fbe96d89b188086d"
+            "url": "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-aarch64-unknown-linux-musl.tar.gz",
+            "hash": "0f87f3faa0b6de4316e75e599543d9011476299702015191ad085870466125ca"
         }
     },
     "bin": "just",
