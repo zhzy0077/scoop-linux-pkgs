@@ -1,16 +1,16 @@
 {
-    "version": "2.191.6",
+    "version": "2.191.9",
     "description": "CodeBuddy Code: Tencent's AI coding assistant for the terminal",
     "homepage": "https://www.codebuddy.cn/docs/cli/installation",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://acc-1258344699.cos.accelerate.myqcloud.com/@tencent-ai/codebuddy-code/releases/download/2.191.6/codebuddy-code_Linux_x86_64.tar.gz",
-            "hash": "0898cc53a40da9973ece25051899d83e5e8bae3466c8f064c593ba49907fc752"
+            "url": "https://acc-1258344699.cos.accelerate.myqcloud.com/@tencent-ai/codebuddy-code/releases/download/2.191.9/codebuddy-code_Linux_x86_64.tar.gz",
+            "hash": "ce5f729064e5ae8910d49c922503de3ea7c8abfd62553b6243fdb636f4dda8d8"
         },
         "arm64": {
-            "url": "https://acc-1258344699.cos.accelerate.myqcloud.com/@tencent-ai/codebuddy-code/releases/download/2.191.6/codebuddy-code_Linux_arm64.tar.gz",
-            "hash": "3ee85225349118cdb3b0201058faa9d356c298a71c365c0d7b15ae0e676f14f5"
+            "url": "https://acc-1258344699.cos.accelerate.myqcloud.com/@tencent-ai/codebuddy-code/releases/download/2.191.9/codebuddy-code_Linux_arm64.tar.gz",
+            "hash": "19b57508ae84f281767cd0b6e8c1d9d4dde1fcc125fd4f6b4ec53b5e3ad48e92"
         }
     },
     "bin": "codebuddy",
