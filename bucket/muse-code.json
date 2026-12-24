@@ -1,16 +1,16 @@
 {
-    "version": "1.5.4-R11531.1",
+    "version": "1.5.5-R11585.1",
     "description": "Muse Code: Meta's multi-agent coding tool for the terminal",
     "homepage": "https://dev.meta.ai",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.4-R11531.1&file=muse-x86-linux#/muse",
-            "hash": "1c0648c6ebae998b31b94e5ff9f5d6779332ec4cd6b61b0e68b273905bb7f8c8"
+            "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.5-R11585.1&file=muse-x86-linux#/muse",
+            "hash": "cd34211ca3e22a1847108c0ea2631a54f5e682b5c4ccda2312443685cde409af"
         },
         "arm64": {
-            "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.4-R11531.1&file=muse-aarch64-linux#/muse",
-            "hash": "517597153eda8db27efa99b318e663b6e8efb7ea88f0c4131626a77ceda6c018"
+            "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.5-R11585.1&file=muse-aarch64-linux#/muse",
+            "hash": "ca1f71034563d1542d8a0d3a78cf1f2ecc1aa9342fa2976de66de3f04e102a13"
         }
     },
     "bin": "muse",
