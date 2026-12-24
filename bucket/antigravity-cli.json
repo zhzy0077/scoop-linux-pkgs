@@ -1,16 +1,16 @@
 {
-    "version": "1.6.3",
+    "version": "1.6.4",
     "description": "Antigravity CLI: agentic coding tool for the terminal",
     "homepage": "https://github.com/google-antigravity/antigravity-cli",
     "license": "Unknown",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.3/agy_cli_linux_x64.tar.gz",
-            "hash": "1896de6a1430d1d3d2441dacba76750fa1c525186acb7bdba4fd1a17d727417d"
+            "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.4/agy_cli_linux_x64.tar.gz",
+            "hash": "67034c90fbd89a50bf474a1031c2aef8a4af9233ee9bab085a103636cd417ff0"
         },
         "arm64": {
-            "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.3/agy_cli_linux_arm64.tar.gz",
-            "hash": "5706f8bdf8214035790e93fd4c334a330c139fe1b1812ec56eb41c0d322e6fac"
+            "url": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.4/agy_cli_linux_arm64.tar.gz",
+            "hash": "eeade1b2b4f13bb950c1eceea202ba3ed3476ddc09a356ee442c711293361564"
         }
     },
     "bin": [
