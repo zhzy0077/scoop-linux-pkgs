@@ -1,17 +1,17 @@
 {
-    "version": "1.11.0",
+    "version": "1.12.0",
     "description": "Coding agent CLI with read, bash, edit, write tools and session management",
     "homepage": "https://github.com/earendil-works/pi",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-linux-x64.tar.gz",
-            "hash": "347e2f9f2a33eca08b60587e227ea9262772bf1f344708a9b7fc31f7d2bcb6ba",
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-linux-x64.tar.gz",
+            "hash": "993e539ef8b49a0b90e6ea2bf343521af1f340917e4bbeef66c30b71711a0966",
             "extract_dir": "pi"
         },
         "arm64": {
-            "url": "https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-linux-arm64.tar.gz",
-            "hash": "d13dfb0ea87bbac2b740b7a290e44aeded314aef8376a709cb01254528186ca9",
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-linux-arm64.tar.gz",
+            "hash": "5c3c02ebf6df79153b7dba9642b57f42868e00bc6439f43c258b80bb6ac270b7",
             "extract_dir": "pi"
         }
     },
