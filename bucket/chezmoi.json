@@ -1,16 +1,16 @@
 {
-    "version": "2.75.0",
+    "version": "2.75.1",
     "description": "Dotfile manager that keeps your home directory in Git",
     "homepage": "https://github.com/twpayne/chezmoi",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi_2.75.0_linux_amd64.tar.gz",
-            "hash": "b98d9f3b398399417924a8f999b36a3bad6f970d0758897f7299abf437e18f84"
+            "url": "https://github.com/twpayne/chezmoi/releases/download/v2.75.1/chezmoi_2.75.1_linux_amd64.tar.gz",
+            "hash": "f7bd1fc238c8d5d21f7f1e9de4b9c81408f45f4b7856e001fa5185b19cf5ef26"
         },
         "arm64": {
-            "url": "https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi_2.75.0_linux_arm64.tar.gz",
-            "hash": "e591b245c90a553ca7c5cdf124db4f91fecce93a7e1d8ebdb7bc9cca07143133"
+            "url": "https://github.com/twpayne/chezmoi/releases/download/v2.75.1/chezmoi_2.75.1_linux_arm64.tar.gz",
+            "hash": "12364d570ae31725b9591baa7c8381ca099e98c2f40a28d519f394795cd9843a"
         }
     },
     "bin": "chezmoi",
