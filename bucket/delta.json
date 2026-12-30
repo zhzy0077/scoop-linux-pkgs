@@ -1,18 +1,18 @@
 {
-    "version": "0.25.0",
+    "version": "0.26.3",
     "description": "Syntax-highlighting pager for git, diff, and grep output",
     "homepage": "https://github.com/dandavison/delta",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/dandavison/delta/releases/download/0.25.0/delta-0.25.0-x86_64-unknown-linux-musl.tar.gz",
-            "hash": "40a419159a6edcc8f8e23cdb68c7cbc6bb3648410e3d0261f680894ce57e9960",
-            "extract_dir": "delta-0.25.0-x86_64-unknown-linux-musl"
+            "url": "https://github.com/dandavison/delta/releases/download/0.26.3/delta-0.26.3-x86_64-unknown-linux-musl.tar.gz",
+            "hash": "b9fb6e6d85b4fa2524b96d9aca47ae3c012de6a0257031a3c64ef368d5380ace",
+            "extract_dir": "delta-0.26.3-x86_64-unknown-linux-musl"
         },
         "arm64": {
-            "url": "https://github.com/dandavison/delta/releases/download/0.25.0/delta-0.25.0-aarch64-unknown-linux-gnu.tar.gz",
-            "hash": "116f1fc17f8eb68a41c2fb80222b6a5ff6c864403b224b7da71eb98264df6db8",
-            "extract_dir": "delta-0.25.0-aarch64-unknown-linux-gnu"
+            "url": "https://github.com/dandavison/delta/releases/download/0.26.3/delta-0.26.3-aarch64-unknown-linux-gnu.tar.gz",
+            "hash": "55cb094e98d559d1449475dd9309d92e5f24abc1762dcf6e7cc8ea718ec96da1",
+            "extract_dir": "delta-0.26.3-aarch64-unknown-linux-gnu"
         }
     },
     "bin": "delta",
